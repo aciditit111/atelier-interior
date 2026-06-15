@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATELIER — студия интерьера и архитектуры</title>
+<meta name="description" content="ATELIER — студия дизайна интерьера и архитектуры. Создаём пространства, в которых хочется жить.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ea;--ink:#1c1a16;--muted:#7b756a;--accent:#9c7b5b;--line:#d9d4c8;--ease:cubic-bezier(.22,.61,.36,1)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}ul{list-style:none}
+.fr{font-family:'Fraunces',serif}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 36px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}.reveal.in{opacity:1;transform:none}
+.clip{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease)}.clip.in{clip-path:inset(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){.reveal,.clip{opacity:1;transform:none;clip-path:none}}
+.line{display:inline-block;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
+
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.4s}
+header.scrolled{background:rgba(243,241,234,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{font-family:'Fraunces';font-size:26px;font-weight:600;letter-spacing:4px}
+.menu{display:flex;gap:36px}.menu a{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);transition:color .25s}.menu a:hover{color:var(--ink)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}.burger span{width:26px;height:1.5px;background:var(--ink);transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger.open span:nth-child(2){opacity:0}.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* editorial hero */
+.hero{padding:160px 0 80px}
+.hero .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:30px;margin-bottom:0}
+.hero h1{font-family:'Fraunces';font-weight:500;font-size:clamp(48px,8.5vw,140px);line-height:.94;letter-spacing:-1px;flex:1}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .meta{max-width:300px;color:var(--muted);font-size:15px}
+.hero-img{margin-top:0;height:64vh;min-height:440px;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero .cap{display:flex;justify-content:space-between;gap:20px;padding-top:18px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+
+.section{padding:120px 0}
+/* approach asymmetric */
+.approach{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start}
+.approach .lbl{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.approach .big{font-family:'Fraunces';font-weight:500;font-size:clamp(26px,3.2vw,44px);line-height:1.25}
+.approach .big em{font-style:italic}
+
+/* horizontal projects */
+.projhead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.projhead h2{font-family:'Fraunces';font-weight:500;font-size:clamp(32px,5vw,60px);line-height:1}
+.projects{display:flex;gap:30px;overflow-x:auto;padding:0 36px 30px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.projects::-webkit-scrollbar{display:none}
+.proj{flex:0 0 460px;max-width:80vw;scroll-snap-align:start}
+.proj .pi{height:540px;overflow:hidden}
+.proj .pi img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.proj:hover .pi img{transform:scale(1.05)}
+.proj .pc{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;border-top:1px solid var(--line);margin-top:18px}
+.proj .pc h3{font-family:'Fraunces';font-weight:500;font-size:26px}.proj .pc .no{color:var(--accent);font-size:13px;letter-spacing:1px}
+.proj .pc p{color:var(--muted);font-size:13px}
+
+/* services minimal list */
+.serv{border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:80px 1fr auto;gap:30px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);transition:padding .35s var(--ease)}
+.srow:hover{padding-left:20px}
+.srow .no{font-family:'Fraunces';font-size:20px;color:var(--accent)}
+.srow h3{font-family:'Fraunces';font-weight:500;font-size:clamp(24px,3vw,38px)}
+.srow p{color:var(--muted);font-size:14px;max-width:320px;text-align:right}
+
+/* full-bleed */
+.full{height:80vh;min-height:480px;overflow:hidden;position:relative}
+.full img{width:100%;height:100%;object-fit:cover}
+.full .cap{position:absolute;left:36px;bottom:30px;color:#fff;font-family:'Fraunces';font-size:clamp(24px,3vw,40px);text-shadow:0 2px 20px rgba(0,0,0,.4);font-style:italic}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.contact h2{font-family:'Fraunces';font-weight:500;font-size:clamp(34px,5vw,64px);line-height:1.02}
+.contact .det{border-top:1px solid var(--line)}
+.contact .d{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.contact .d span{color:var(--muted)}
+.btn{display:inline-flex;margin-top:24px;font-size:13px;letter-spacing:2px;text-transform:uppercase;padding:16px 36px;background:var(--ink);color:var(--bg);transition:.3s}
+.btn:hover{background:var(--accent)}
+
+footer{padding:50px 0;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13px}
+.credit a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:860px){
+  .menu{position:fixed;inset:80px 0 auto 0;flex-direction:column;background:rgba(243,241,234,.97);backdrop-filter:blur(12px);padding:18px 36px;gap:0;transform:translateY(-140%);transition:transform .4s var(--ease);border-bottom:1px solid var(--line)}
+  .menu.open{transform:translateY(0)}.menu a{padding:14px 0}.burger{display:flex}
+  .approach,.contact{grid-template-columns:1fr;gap:30px}.proj{flex-basis:300px}.srow{grid-template-columns:40px 1fr;gap:16px}.srow p{display:none}
+}
+@media(max-width:520px){.section{padding:72px 0}.hero{padding:120px 0 60px}}
+</style></head><body>
+<header id="header"><div class="wrap nav">
+  <a href="#" class="logo">ATELIER</a>
+  <nav class="menu" id="menu"><a href="#approach">Подход</a><a href="#projects">Проекты</a><a href="#serv">Услуги</a><a href="#contact">Контакты</a></nav>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="top">
+    <h1 class="reveal">Пространства, в которых хочется <em>жить</em></h1>
+    <div class="meta reveal">Студия дизайна интерьера и архитектуры. Москва · с 2014 года.</div>
+  </div>
+</div>
+  <div class="wrap" style="margin-top:40px"><div class="hero-img clip"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1920&q=80&auto=format&fit=crop"></div>
+  <div class="cap"><span>Резиденция «Сосны» · 240 м²</span><span>Фотопроект 2025</span></div></div>
+</section>
+
+<section class="section" id="approach"><div class="wrap approach">
+  <div class="reveal"><div class="lbl">01 — Подход</div></div>
+  <div class="reveal"><p class="big fr">Мы создаём интерьеры, которые <em>не кричат</em>, а тихо делают жизнь лучше. Свет, фактура и пропорции важнее моды — поэтому наши проекты не устаревают.</p></div>
+</div></section>
+
+<section class="section" id="projects" style="padding-top:0">
+  <div class="wrap projhead reveal"><h2 class="fr">Избранные проекты</h2><span class="line">листайте →</span></div>
+  <div class="projects">
+    <div class="proj reveal"><div class="pi"><img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=1300&q=80&auto=format&fit=crop"></div><div class="pc"><div><span class="no">№ 01</span><h3 class="fr">Кухня-гостиная</h3></div><p>квартира · 92 м²</p></div></div>
+    <div class="proj reveal"><div class="pi"><img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=1300&q=80&auto=format&fit=crop"></div><div class="pc"><div><span class="no">№ 02</span><h3 class="fr">Спальня «Лён»</h3></div><p>дом · 38 м²</p></div></div>
+    <div class="proj reveal"><div class="pi"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1300&q=80&auto=format&fit=crop"></div><div class="pc"><div><span class="no">№ 03</span><h3 class="fr">Ванная из камня</h3></div><p>резиденция · 22 м²</p></div></div>
+    <div class="proj reveal"><div class="pi"><img src="https://images.unsplash.com/photo-1416339306562-f3d12fefd36f?w=1300&q=80&auto=format&fit=crop"></div><div class="pc"><div><span class="no">№ 04</span><h3 class="fr">Домашний офис</h3></div><p>лофт · 30 м²</p></div></div>
+  </div>
+</section>
+
+<section class="section" id="serv" style="padding-top:0"><div class="wrap">
+  <div class="projhead reveal"><h2 class="fr">Услуги</h2></div>
+  <div class="serv">
+    <div class="srow reveal"><span class="no fr">01</span><h3 class="fr">Дизайн-проект</h3><p>Полный пакет: планировка, 3D-визуализация, чертежи.</p></div>
+    <div class="srow reveal"><span class="no fr">02</span><h3 class="fr">Авторский надзор</h3><p>Контролируем реализацию на каждом этапе ремонта.</p></div>
+    <div class="srow reveal"><span class="no fr">03</span><h3 class="fr">Комплектация</h3><p>Подбор и закупка мебели, света и декора.</p></div>
+    <div class="srow reveal"><span class="no fr">04</span><h3 class="fr">Архитектура</h3><p>Проектирование частных домов и фасадов.</p></div>
+  </div>
+</div></section>
+
+<section class="full clip">
+  <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1920&q=80&auto=format&fit=crop">
+  <div class="cap">«Дом начинается со света»</div>
+</section>
+
+<section class="section" id="contact"><div class="wrap contact">
+  <div class="reveal"><div class="line">04 — Контакты</div><h2 class="fr">Обсудим ваш проект?</h2><a href="mailto:hello@atelier.studio" class="btn">Написать нам</a></div>
+  <div class="det reveal">
+    <div class="d"><span>Почта</span><b>hello@atelier.studio</b></div>
+    <div class="d"><span>Телефон</span><b>+7 900 000-00-00</b></div>
+    <div class="d"><span>Студия</span><b>Москва, Дизайн-завод</b></div>
+    <div class="d"><span>Соцсети</span><b>@atelier.studio</b></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap foot">
+  <span class="logo fr" style="font-size:22px">ATELIER</span>
+  <span>© 2026 ATELIER. Демо-проект.</span>
+  <span class="credit">Дизайн и разработка — Иван · <a href="https://t.me/aciditit">@aciditit</a></span>
+</div></footer>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const h=$('#header');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>30),{passive:true});
+const bg=$('#burger'),mn=$('#menu');bg.addEventListener('click',()=>{const o=mn.classList.toggle('open');bg.classList.toggle('open',o)});
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('open');bg.classList.remove('open')}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const sib=$$('.reveal',e.target.parentElement);const i=sib.indexOf(e.target);e.target.style.transitionDelay=Math.min(Math.max(i,0),6)*90+'ms';e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+$$('.reveal,.clip').forEach(el=>io.observe(el));
+</script>
+</body></html>
